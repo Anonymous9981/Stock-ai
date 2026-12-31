@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --canvas-base: #eaf3fb;
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #52647c;
+  --glass-bg: rgba(255, 255, 255, 0.44);
+  --glass-bg-strong: rgba(255, 255, 255, 0.68);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.3);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-border-outer: rgba(148, 184, 218, 0.28);
+  --glass-shadow: 0 12px 36px rgba(15, 45, 78, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+  --glass-shadow-hover: 0 16px 40px rgba(14, 58, 102, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  --glass-divider: rgba(15, 45, 78, 0.08);
+  --accent: #0284c7;
+  --accent-hover: #0369a1;
+  --gain: #059669;
+  --loss: #dc2626;
+  --neutral-sig: #b45309;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas-base: #07111e;
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --glass-bg: rgba(15, 31, 52, 0.46);
+  --glass-bg-strong: rgba(13, 27, 46, 0.76);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-outer: rgba(56, 189, 248, 0.12);
+  --glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --glass-shadow-hover: 0 18px 46px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --glass-divider: rgba(255, 255, 255, 0.08);
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --gain: #34d399;
+  --loss: #fb7185;
+  --neutral-sig: #fbbf24;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--canvas-base);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    background-color: var(--canvas-base);
+    color: var(--ink-primary);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--accent);
+  }
+}
+
+/* Luminous water-drop ambient backdrop */
+.water-canvas {
+  background:
+    radial-gradient(62% 52% at 12% 8%, rgba(125, 211, 252, 0.45) 0%, rgba(125, 211, 252, 0) 68%),
+    radial-gradient(50% 48% at 88% 14%, rgba(103, 232, 249, 0.36) 0%, rgba(103, 232, 249, 0) 65%),
+    radial-gradient(56% 52% at 72% 88%, rgba(165, 243, 252, 0.34) 0%, rgba(165, 243, 252, 0) 68%),
+    radial-gradient(48% 45% at 18% 82%, rgba(186, 230, 253, 0.42) 0%, rgba(186, 230, 253, 0) 70%),
+    linear-gradient(145deg, #f2f8fd 0%, #e4f0fa 48%, #dcebf7 100%);
+  background-attachment: fixed;
+}
+
+.dark .water-canvas {
+  background:
+    radial-gradient(56% 48% at 14% 10%, rgba(14, 116, 144, 0.36) 0%, rgba(14, 116, 144, 0) 66%),
+    radial-gradient(48% 46% at 86% 16%, rgba(2, 132, 199, 0.28) 0%, rgba(2, 132, 199, 0) 64%),
+    radial-gradient(52% 48% at 70% 88%, rgba(15, 118, 110, 0.22) 0%, rgba(15, 118, 110, 0) 66%),
+    radial-gradient(44% 42% at 18% 84%, rgba(30, 64, 175, 0.22) 0%, rgba(30, 64, 175, 0) 68%),
+    linear-gradient(155deg, #06101c 0%, #0a1829 52%, #0d1f35 100%);
+  background-attachment: fixed;
+}
+
+/* Primary liquid water-drop panel */
+.glass-drop {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+}
+
+/* Stronger frosted surface for modals, bottom sheets, dropdowns */
+.glass-drop-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 56px rgba(10, 32, 58, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.dark .glass-drop-strong {
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Header and bottom mobile tab chrome */
+.glass-header {
+  background: rgba(242, 248, 253, 0.62);
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border-bottom: 1px solid var(--glass-divider);
+}
+
+.dark .glass-header {
+  background: rgba(8, 19, 34, 0.64);
+}
+
+.glass-bottom-bar {
+  background: rgba(242, 248, 253, 0.72);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border-top: 1px solid var(--glass-divider);
+}
+
+.dark .glass-bottom-bar {
+  background: rgba(8, 19, 34, 0.78);
+}
+
+/* Tactile transparent control / segmented container */
+.glass-control {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.dark .glass-control {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(148, 184, 218, 0.45);
+  box-shadow: inset 0 1px 2px rgba(15, 45, 78, 0.04);
+}
+
+.dark .glass-input {
+  background: rgba(7, 17, 30, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.glass-divider-t {
+  border-top: 1px solid var(--glass-divider);
+}
+
+.glass-divider-b {
+  border-bottom: 1px solid var(--glass-divider);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Clean restrained scrollbars */
+.soft-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.soft-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.soft-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+
+.dark .soft-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+}
+
+/* Subtle water-droplet caustic orb accents (purely decorative background) */
+.caustic-orb {
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(52px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Stock Portfolio",
+  "description": "Global equity and US stock tracker with free public market APIs, holdings P&L tracking, technical indicators, and AI predictive price outlooks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
